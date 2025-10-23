@@ -1,0 +1,82 @@
+﻿document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('registro-libro');
+    const listaLibrosDiv = document.getElementById('lista-libros');
+
+
+    // Función para cargar y mostrar los libros
+    function cargarLibros() {
+        // Obtiene los libros guardados o usa un array vacío si no hay
+        const libros = JSON.parse(localStorage.getItem('librosRegistrados')) || [];
+        
+        listaLibrosDiv.innerHTML = ''; // Limpia el listado actual
+
+
+        if (libros.length === 0) {
+            // Muestra un mensaje estilizado si no hay libros
+            listaLibrosDiv.innerHTML = '<p>¡Genial! No hay libros disponibles. Regístrate para donar o prestar uno. 📚</p>';
+            return;
+        }
+
+
+        libros.forEach((libro, index) => {
+            const item = document.createElement('div');
+            item.classList.add('libro-item'); // Clase para la tarjeta estilizada
+            item.innerHTML = `
+                <h3>${libro.titulo}</h3>
+                <p><strong>Autor:</strong> ${libro.autor}</p>
+                <p><strong>Estado:</strong> ${libro.estado}</p>
+                <p><strong>Dueño:</strong> ${libro.dueno}</p>
+                <p><strong>Contacto:</strong> ${libro.direccion}</p>
+                <button class="delete-button" onclick="marcarPrestado(${index})">Marcar como Prestado</button>
+            `;
+            listaLibrosDiv.appendChild(item);
+        });
+    }
+
+
+    // Manejar el envío del formulario
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+
+        // Recopila los datos del formulario
+        const nuevoLibro = {
+            titulo: document.getElementById('titulo').value,
+            autor: document.getElementById('autor').value,
+            estado: document.getElementById('estado').value,
+            dueno: document.getElementById('dueno').value,
+            direccion: document.getElementById('direccion').value,
+        };
+
+
+        // Obtiene la lista actual, añade el nuevo libro y lo guarda
+        const libros = JSON.parse(localStorage.getItem('librosRegistrados')) || [];
+        libros.push(nuevoLibro);
+        localStorage.setItem('librosRegistrados', JSON.stringify(libros));
+
+
+        // Actualiza la visualización y limpia el formulario
+        cargarLibros();
+        form.reset();
+        alert('Libro registrado con éxito. ¡Gracias por compartir!');
+    });
+
+
+    // Función global para marcar un libro como prestado (se invoca desde el botón)
+    window.marcarPrestado = function(index) {
+        let libros = JSON.parse(localStorage.getItem('librosRegistrados')) || [];
+        
+        if (confirm(`¿Confirmas que el libro "${libros[index].titulo}" ha sido prestado y debe eliminarse de la lista?`)) {
+            // Elimina el libro del array
+            libros.splice(index, 1); 
+            // Vuelve a guardar el array actualizado
+            localStorage.setItem('librosRegistrados', JSON.stringify(libros));
+            // Recarga la lista
+            cargarLibros();
+        }
+    };
+
+
+    // Cargar los libros al iniciar la página
+    cargarLibros();
+});

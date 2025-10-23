@@ -1,0 +1,240 @@
+﻿/* Importar una fuente moderna de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+
+:root {
+    /* Paleta de colores fríos y vibrantes */
+    --primary-color: #4A90E2; /* Azul vibrante */
+    --secondary-color: #8D6EEF; /* Púrpura suave */
+    --accent-color: #50E3C2; /* Turquesa */
+    --text-dark: #2C3E50; /* Gris oscuro para texto */
+    --text-light: #ECF0F1; /* Gris claro para texto en fondos oscuros */
+    --background-light: #F8F9FA; /* Fondo muy claro */
+    --background-card: #FFFFFF; /* Fondo de tarjeta blanco */
+    --shadow-light: rgba(0, 0, 0, 0.08); /* Sombra ligera */
+    --shadow-medium: rgba(0, 0, 0, 0.15); /* Sombra media */
+}
+
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+
+/* Contenedor principal de la aplicación */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--background-light);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+}
+
+
+/* Títulos */
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+    font-size: 2.8em;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 2em;
+}
+
+
+/* Formulario de registro */
+#registro-libro {
+    background: var(--background-card);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px var(--shadow-light);
+    max-width: 600px;
+    margin: 30px auto;
+    border-top: 6px solid var(--primary-color);
+}
+
+
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 1.1em;
+}
+
+
+input[type="text"], select {
+    width: calc(100% - 24px); /* Ancho total menos padding */
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #D5DBE1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1em;
+    color: var(--text-dark);
+    background-color: #FDFEFE;
+    transition: all 0.3s ease-in-out;
+}
+
+
+input[type="text"]:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    outline: none;
+    background-color: #FFFFFF;
+}
+
+
+/* Botones */
+button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+
+button:hover {
+    background-color: #3a7bd5; /* Un tono más oscuro del azul primario */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--shadow-medium);
+}
+
+
+/* Estilos para la cuadrícula de libros */
+#lista-libros {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    padding-top: 20px;
+}
+
+
+/* Estilo de cada tarjeta de libro (pronunciada) */
+.libro-item {
+    background: var(--background-card);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px var(--shadow-light);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--accent-color); /* Borde lateral decorativo */
+}
+
+
+.libro-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px var(--shadow-medium);
+}
+
+
+.libro-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+    font-weight: 700;
+    border-bottom: 1px solid #E0E7EB;
+    padding-bottom: 10px;
+}
+
+
+.libro-item p {
+    margin: 8px 0;
+    color: var(--text-dark);
+}
+
+
+.libro-item strong {
+    color: var(--secondary-color);
+}
+
+
+/* Botón "Marcar como Prestado" en las tarjetas */
+.libro-item .delete-button { /* Cambiado a clase para un botón más general */
+    background-color: var(--secondary-color); /* Púrpura */
+    color: var(--text-light);
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 20px; /* Separación del contenido */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+
+.libro-item .delete-button:hover {
+    background-color: #7B5CDA; /* Un púrpura ligeramente más oscuro */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+/* Mensaje cuando no hay libros */
+#lista-libros p {
+    grid-column: 1 / -1; /* Centrar en toda la cuadrícula */
+    text-align: center;
+    font-style: italic;
+    color: #777;
+    margin-top: 30px;
+    font-size: 1.1em;
+}
+
+
+/* Responsividad básica */
+@media (max-width: 768px) {
+    .container {
+        margin: 15px;
+        padding: 15px;
+    }
+    h1 {
+        font-size: 2.2em;
+    }
+    h2 {
+        font-size: 1.6em;
+    }
+    #registro-libro {
+        padding: 20px 25px;
+    }
+    #lista-libros {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+        gap: 20px;
+    }
+}

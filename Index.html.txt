@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Libros para Préstamo</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <div class="container"> <h1>Donar o Prestar Libros</h1>
+        
+        <form id="registro-libro">
+            <h2>Registrar Nuevo Libro</h2>
+            
+            <label for="titulo">Título del Libro:</label>
+            <input type="text" id="titulo" required>
+            
+            <label for="autor">Autor:</label>
+            <input type="text" id="autor" required>
+            
+            <label for="estado">Estado del Libro:</label>
+            <select id="estado" required>
+                <option value="">Selecciona un estado</option>
+                <option value="Nuevo">Nuevo</option>
+                <option value="Usado">Usado</option>
+                <option value="Maltratado">Maltratado</option>
+            </select>
+            
+            <label for="dueno">Nombre del Dueño:</label>
+            <input type="text" id="dueno" required>
+            
+            <label for="direccion">Dirección de Contacto/Recogida:</label>
+            <input type="text" id="direccion" required>
+            
+            <button type="submit">Registrar Libro</button>
+        </form>
+
+
+        <h2>Libros Disponibles para Préstamo</h2>
+        <div id="lista-libros">
+            </div>
+
+
+    </div> <script src="script.js"></script> 
+</body>
+</html>
